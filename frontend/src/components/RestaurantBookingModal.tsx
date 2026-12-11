@@ -76,11 +76,11 @@ export const RestaurantBookingModal: React.FC<OutletDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md md:max-w-xl bg-white rounded-t-[32px] sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] animate-slide-up"
+        className="w-full max-w-md md:max-w-4xl lg:max-w-5xl bg-white rounded-t-[32px] sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col md:grid md:grid-cols-[1.45fr_1fr] max-h-[92vh] md:h-[580px] animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Menu Board Image */}
-        <div className="relative h-64 sm:h-72 md:h-96 w-full bg-neutral-950 flex-shrink-0 group overflow-hidden select-none">
+        <div className="relative h-64 sm:h-72 md:h-full w-full bg-neutral-950 flex-shrink-0 group overflow-hidden select-none">
           {hasImageError ? (
             <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center p-6 text-center space-y-2 select-none">
               <span className="text-4xl">⏱️</span>
@@ -95,8 +95,8 @@ export const RestaurantBookingModal: React.FC<OutletDetailModalProps> = ({
               alt={activeOutlet.outletName}
               onError={() => setHasImageError(true)}
               onClick={() => setIsZoomed(!isZoomed)}
-              className={`w-full h-full object-cover transition-all duration-300 cursor-zoom-in ${
-                isZoomed ? "scale-125" : "scale-100"
+              className={`w-full h-full object-cover md:object-contain transition-all duration-300 cursor-zoom-in ${
+                isZoomed ? "scale-125 md:scale-150" : "scale-100"
               }`}
             />
           )}
@@ -171,8 +171,9 @@ export const RestaurantBookingModal: React.FC<OutletDetailModalProps> = ({
           </div>
         </div>
 
-        {/* Details Section */}
-        <div className="p-6 overflow-y-auto space-y-4 flex-1">
+        {/* Details Section (Right Panel on Desktop) */}
+        <div className="flex flex-col flex-1 min-h-0 overflow-hidden bg-white">
+          <div className="p-6 overflow-y-auto space-y-4 flex-1">
           {/* Soft Expiry Alert Banner */}
           {activeOutlet.isSoftExpired && (
             <div className="p-3 rounded-2xl bg-amber-50 border border-amber-300/80 text-amber-950 text-xs font-semibold flex items-center space-x-2.5 shadow-2xs">
@@ -215,26 +216,60 @@ export const RestaurantBookingModal: React.FC<OutletDetailModalProps> = ({
             </div>
           </div>
 
-          {/* Timestamp Info */}
-          <div className="flex items-center justify-between text-xs text-neutral-500 font-medium pt-1 px-1">
-            <span className="flex items-center space-x-1">
-              <span>🕒</span>
-              <span>Status:</span>
-            </span>
-            <span className="text-neutral-800 font-bold px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200/60">
-              {activeOutlet.updatedAtFormatted || "Today"}
-            </span>
-          </div>
-        </div>
+            {/* Timestamp Info */}
+            <div className="flex items-center justify-between text-xs text-neutral-500 font-medium pt-1 px-1">
+              <span className="flex items-center space-x-1">
+                <span>🕒</span>
+                <span>Status:</span>
+              </span>
+              <span className="text-neutral-800 font-bold px-2.5 py-0.5 rounded-md bg-slate-100 border border-slate-200/60">
+                {activeOutlet.updatedAtFormatted || "Today"}
+              </span>
+            </div>
 
-        {/* Clean Simple Close Button */}
-        <div className="p-4 border-t border-slate-100 bg-slate-50">
-          <button
-            onClick={onClose}
-            className="w-full py-3.5 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-extrabold transition-colors shadow-md flex items-center justify-center space-x-1.5"
-          >
-            <span>Close</span>
-          </button>
+            {/* Desktop Thumbnail Strip when > 1 photo */}
+            {photosList.length > 1 && (
+              <div className="hidden md:block pt-2 space-y-2">
+                <p className="text-[11px] font-black uppercase tracking-wider text-neutral-400">
+                  Menu Photos ({photosList.length})
+                </p>
+                <div className="grid grid-cols-4 gap-2">
+                  {photosList.map((p, idx) => (
+                    <button
+                      key={p.id || idx}
+                      type="button"
+                      onClick={() => {
+                        setHasImageError(false);
+                        setIsZoomed(false);
+                        setCurrentIndex(idx);
+                      }}
+                      className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${
+                        idx === currentIndex
+                          ? "border-[#1E4D3E] ring-2 ring-[#1E4D3E]/25"
+                          : "border-transparent opacity-65 hover:opacity-100"
+                      }`}
+                    >
+                      <img
+                        src={p.imageUrl}
+                        alt={`Menu ${idx + 1}`}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Clean Simple Close Button */}
+          <div className="p-4 border-t border-slate-100 bg-slate-50 flex-shrink-0">
+            <button
+              onClick={onClose}
+              className="w-full py-3.5 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-extrabold transition-colors shadow-md flex items-center justify-center space-x-1.5 cursor-pointer"
+            >
+              <span>Close</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

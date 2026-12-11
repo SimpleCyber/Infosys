@@ -216,10 +216,11 @@ export default function AdminPage() {
     : uploadedMenus;
 
   return (
-    <div className="bg-[#D4E2DC] h-[100dvh] sm:min-h-screen sm:h-auto text-slate-900 flex flex-col items-center justify-center sm:p-4 md:p-6 lg:p-8 overflow-hidden sm:overflow-auto selection:bg-emerald-600 selection:text-white antialiased font-sans">
-      <main className="w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl h-full sm:h-auto sm:min-h-[calc(100vh-2rem)] md:min-h-[calc(100vh-3rem)] bg-white sm:rounded-[32px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] sm:border sm:border-slate-300/60 flex flex-col relative overflow-hidden">
+    <div className="bg-[#D4E2DC] lg:bg-[#F7F6F2] h-[100dvh] sm:min-h-screen sm:h-auto text-slate-900 flex flex-col items-center lg:items-stretch justify-center lg:justify-start sm:p-4 lg:p-0 overflow-hidden sm:overflow-auto selection:bg-emerald-600 selection:text-white antialiased font-sans">
+      <main className="w-full sm:max-w-2xl md:max-w-4xl lg:max-w-none h-full sm:h-auto sm:min-h-[calc(100vh-2rem)] lg:min-h-screen bg-white lg:bg-[#F7F6F2] sm:rounded-[32px] lg:rounded-none shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] lg:shadow-none sm:border sm:border-slate-300/60 lg:border-0 flex flex-col relative overflow-hidden lg:overflow-visible">
         {/* Warm, Spacious Header Bar */}
-        <div className="bg-gradient-to-b from-[#FDF1DF] via-[#FDF3E3] to-[#FAF8F5] pt-5 pb-4 px-5 md:px-8 border-b border-amber-100/60 space-y-3 shadow-xs select-none flex-shrink-0">
+        <div className="bg-gradient-to-b from-[#FDF1DF] via-[#FDF3E3] to-[#FAF8F5] lg:bg-none lg:bg-white pt-5 pb-4 px-5 md:px-8 border-b border-amber-100/60 lg:border-stone-200/80 space-y-3 shadow-xs select-none flex-shrink-0">
+          <div className="lg:max-w-6xl lg:mx-auto lg:w-full space-y-3">
           {/* Top Row: Back Navigation Button & Logout Button */}
           <div className="flex items-center justify-between">
             <Link
@@ -247,12 +248,13 @@ export default function AdminPage() {
 
           {/* Title Row */}
           <div className="space-y-0.5">
-            <h1 className="text-xl sm:text-[22px] font-black text-neutral-900 tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-[22px] lg:text-2xl font-black text-neutral-900 tracking-tight leading-tight">
               Food Court Manager Portal
             </h1>
-            <p className="text-[11px] text-neutral-500 font-medium">
+            <p className="text-[11px] lg:text-xs text-neutral-500 font-medium">
               Update and manage daily menu photos for campus outlets
             </p>
+          </div>
           </div>
         </div>
 
@@ -300,13 +302,15 @@ export default function AdminPage() {
         ) : (
           /* Manager 5-Step Portal */
           <div
-            className="flex-1 overflow-y-auto overscroll-contain no-scrollbar p-5 md:p-8 space-y-6 pb-[max(3rem,env(safe-area-inset-bottom))]"
+            className="flex-1 overflow-y-auto lg:overflow-visible overscroll-contain no-scrollbar p-5 md:p-8 lg:max-w-6xl lg:w-full lg:mx-auto lg:grid lg:grid-cols-[1.15fr_1fr] lg:gap-8 lg:items-start space-y-6 lg:space-y-0 pb-[max(3rem,env(safe-area-inset-bottom))]"
             style={{
               WebkitOverflowScrolling: "touch",
               scrollbarWidth: "none",
               msOverflowStyle: "none",
             }}
           >
+            {/* Left Column on Desktop: Steps 1-4 */}
+            <div className="space-y-6 lg:bg-white lg:p-6 lg:rounded-2xl lg:border lg:border-stone-200/80 lg:shadow-xs">
             {/* 1. Choose Food Court */}
             <div className="space-y-2">
               <div className="flex items-center justify-between">
@@ -321,8 +325,9 @@ export default function AdminPage() {
                 </span>
               </div>
 
+            {/* 1. Choose Food Court grid */}
               <div className="relative -mx-5 px-5 md:mx-0 md:px-0">
-                <div className="flex space-x-3 overflow-x-auto pt-2 pb-2.5 px-1 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-4 lg:grid-cols-8 md:gap-3 md:space-x-0 md:overflow-visible md:px-0">
+                <div className="flex space-x-3 overflow-x-auto pt-2 pb-2.5 px-1 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-4 md:gap-3 md:space-x-0 md:overflow-visible md:px-0">
                   {ALL_8_CAMPUS_FOOD_COURTS.map((court) => {
                     const isSelected = selectedCourtId === court.id;
                     return (
@@ -580,9 +585,10 @@ export default function AdminPage() {
                 <span>→</span>
               </button>
             </form>
+            </div>
 
-            {/* 5. Uploaded Photos: "These are the last updated photos for today" */}
-            <div className="space-y-3 pt-3 border-t-2 border-slate-100">
+            {/* 5. Uploaded Photos (Right Sticky Column on Desktop) */}
+            <div className="space-y-3 pt-3 border-t-2 border-slate-100 lg:border-t lg:border-stone-200/80 lg:bg-white lg:p-6 lg:rounded-2xl lg:shadow-xs lg:sticky lg:top-6">
               <div className="flex items-center justify-between">
                 <div>
                   <label className="text-xs font-black text-neutral-800 tracking-tight uppercase flex items-center space-x-1.5">
@@ -635,7 +641,7 @@ export default function AdminPage() {
                   </div>
 
                   {/* Responsive Photo Cards Grid */}
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 md:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-2.5 md:gap-3">
                     {filteredUploaded.map((photo) => (
                       <div
                         key={photo.id}

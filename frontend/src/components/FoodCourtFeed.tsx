@@ -169,9 +169,9 @@ export const FoodCourtFeed: React.FC<FoodCourtFeedProps> = ({
   }
 
   return (
-    <div className="space-y-6 pb-6 pt-3 md:pt-5 md:space-y-8">
-      {/* 1. CATEGORIES SECTION: 8 Infosys Food Courts */}
-      <section className="space-y-2 px-5 md:px-8">
+    <div className="space-y-6 pb-6 pt-3 lg:pt-0 lg:pb-10 lg:space-y-8">
+      {/* 1. CATEGORIES SECTION: 8 Infosys Food Courts (Mobile/Tablet only; Desktop uses Sidebar) */}
+      <section className="space-y-2 px-5 md:px-8 lg:hidden">
         {/* Header */}
         <div className="flex items-center justify-between">
           <h2 className="text-[22px] font-extrabold text-[#15191E] tracking-tight">
@@ -237,9 +237,9 @@ export const FoodCourtFeed: React.FC<FoodCourtFeedProps> = ({
       </section>
 
       {/* 2. DYNAMIC MENUS SECTION */}
-      <section className="space-y-4">
-        {/* Main Section Header */}
-        <div className="flex items-center justify-between px-5 md:px-8">
+      <section className="space-y-4 lg:space-y-6">
+        {/* Main Section Header (Mobile/Tablet only; Desktop uses Top Bar) */}
+        <div className="flex items-center justify-between px-5 md:px-8 lg:hidden">
           <div>
             <h2 className="text-[22px] font-extrabold text-[#15191E] tracking-tight">
               {sectionTitle}
@@ -317,16 +317,16 @@ export const FoodCourtFeed: React.FC<FoodCourtFeedProps> = ({
                     </div>
                   ) : (
                     <div
-                      className="flex space-x-3.5 overflow-x-auto px-5 scroll-px-5 pb-3 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5 md:space-x-0 md:overflow-visible md:px-8"
+                      className="flex space-x-3.5 overflow-x-auto px-5 scroll-px-5 pb-3 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 md:gap-5 md:space-x-0 md:overflow-visible md:px-8"
                       style={{ scrollPaddingLeft: "20px", scrollPaddingRight: "20px" }}
                     >
                       {courtOutlets.map((outlet) => (
                         <div
                           key={outlet.id}
                           onClick={() => onSelectOutlet(outlet)}
-                          className="snap-start flex-shrink-0 w-[275px] sm:w-[295px] md:w-full bg-white rounded-[24px] overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-neutral-100 hover:shadow-md transition-all duration-150 cursor-pointer group flex flex-col"
+                          className="snap-start flex-shrink-0 w-[275px] sm:w-[295px] md:w-full bg-white rounded-[24px] lg:rounded-2xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-neutral-100 lg:border-stone-200/80 hover:shadow-lg lg:hover:-translate-y-0.5 transition-all duration-150 cursor-pointer group flex flex-col"
                         >
-                          <div className="relative h-44 md:h-48 w-full bg-slate-900 overflow-hidden rounded-t-[24px]">
+                          <div className="relative h-44 md:h-48 lg:h-52 w-full bg-slate-900 overflow-hidden rounded-t-[24px] lg:rounded-t-2xl">
                             {brokenImageIds[outlet.id] ? (
                               <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center p-4 text-center space-y-1.5 select-none">
                                 <span className="text-2xl">⏱️</span>
@@ -420,16 +420,16 @@ export const FoodCourtFeed: React.FC<FoodCourtFeedProps> = ({
 
               return (
                 <div
-                  className="flex space-x-3.5 overflow-x-auto px-5 scroll-px-5 pb-3 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 md:gap-5 md:space-x-0 md:overflow-visible md:px-8"
+                  className="flex space-x-3.5 overflow-x-auto px-5 scroll-px-5 pb-3 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 md:gap-5 md:space-x-0 md:overflow-visible md:px-8"
                   style={{ scrollPaddingLeft: "20px", scrollPaddingRight: "20px" }}
                 >
                   {displayedOutlets.map((outlet) => (
                     <div
                       key={outlet.id}
                       onClick={() => onSelectOutlet(outlet)}
-                      className="snap-start flex-shrink-0 w-[275px] sm:w-[295px] md:w-full bg-white rounded-[24px] overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-neutral-100 hover:shadow-md transition-all duration-150 cursor-pointer group flex flex-col"
+                      className="snap-start flex-shrink-0 w-[275px] sm:w-[295px] md:w-full bg-white rounded-[24px] lg:rounded-2xl overflow-hidden shadow-[0_4px_16px_rgba(0,0,0,0.06)] border border-neutral-100 lg:border-stone-200/80 hover:shadow-lg lg:hover:-translate-y-0.5 transition-all duration-150 cursor-pointer group flex flex-col"
                     >
-                      <div className="relative h-44 md:h-48 w-full bg-slate-900 overflow-hidden rounded-t-[24px]">
+                      <div className="relative h-44 md:h-48 lg:h-52 w-full bg-slate-900 overflow-hidden rounded-t-[24px] lg:rounded-t-2xl">
                         {brokenImageIds[outlet.id] ? (
                           <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center p-4 text-center space-y-1.5 select-none">
                             <span className="text-2xl">⏱️</span>
