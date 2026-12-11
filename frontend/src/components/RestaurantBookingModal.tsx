@@ -76,11 +76,11 @@ export const RestaurantBookingModal: React.FC<OutletDetailModalProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md bg-white rounded-t-[32px] sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] animate-slide-up"
+        className="w-full max-w-md md:max-w-xl bg-white rounded-t-[32px] sm:rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh] animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Menu Board Image */}
-        <div className="relative h-64 sm:h-72 w-full bg-neutral-950 flex-shrink-0 group overflow-hidden select-none">
+        <div className="relative h-64 sm:h-72 md:h-96 w-full bg-neutral-950 flex-shrink-0 group overflow-hidden select-none">
           {hasImageError ? (
             <div className="w-full h-full bg-slate-900 flex flex-col items-center justify-center p-6 text-center space-y-2 select-none">
               <span className="text-4xl">⏱️</span>

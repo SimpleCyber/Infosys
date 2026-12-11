@@ -91,9 +91,9 @@ export default function Home() {
   };
 
   return (
-    <div className="bg-[#D4E2DC] h-[100dvh] sm:min-h-screen sm:h-auto text-slate-900 flex flex-col items-center justify-center sm:p-4 overflow-hidden sm:overflow-auto selection:bg-emerald-600 selection:text-white antialiased font-sans">
-      {/* Phone container frame */}
-      <main className="w-full max-w-[392px] h-full sm:h-auto sm:min-h-[820px] bg-white sm:rounded-[40px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.22)] sm:border sm:border-slate-300/60 flex flex-col relative overflow-hidden">
+    <div className="bg-[#D4E2DC] h-[100dvh] sm:min-h-screen sm:h-auto text-slate-900 flex flex-col items-center justify-center sm:p-4 md:p-6 lg:p-8 overflow-hidden sm:overflow-auto selection:bg-emerald-600 selection:text-white antialiased font-sans">
+      {/* Main App Container: Fullscreen on mobile, responsive web shell on tablet/desktop */}
+      <main className="w-full sm:max-w-2xl md:max-w-5xl lg:max-w-6xl xl:max-w-7xl h-full sm:h-auto sm:min-h-[calc(100vh-2rem)] md:min-h-[calc(100vh-3rem)] lg:min-h-[calc(100vh-4rem)] bg-white sm:rounded-[32px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] sm:border sm:border-slate-300/60 flex flex-col relative overflow-hidden">
         {/* Warm Hero Navbar: 'Ready for lunch? / dinner?' */}
         <Navbar
           currentWindow={mealWindow}
@@ -123,17 +123,18 @@ export default function Home() {
         </div>
 
         {/* Default Manager Portal Bottom Action Bar */}
-        <div className="bg-white border-t border-slate-100 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] px-5 shadow-[0_-4px_25px_rgba(0,0,0,0.04)] select-none flex-shrink-0 z-30">
+        <div className="bg-white border-t border-slate-100 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:py-3.5 px-5 md:px-8 shadow-[0_-4px_25px_rgba(0,0,0,0.04)] select-none flex-shrink-0 z-30 sm:flex sm:items-center sm:justify-between sm:gap-4">
+          <p className="hidden sm:block text-xs font-semibold text-neutral-500">
+            Infosys Mysore Campus • Live daily menu boards
+          </p>
           <Link
             href="/admin"
-            className="w-full py-3 px-4 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-black transition-all shadow-md flex items-center justify-center space-x-2 active:scale-98"
+            className="w-full sm:w-auto py-3 px-4 sm:px-6 rounded-2xl bg-neutral-900 hover:bg-neutral-800 text-white text-xs font-black transition-all shadow-md flex items-center justify-center space-x-2 active:scale-98"
           >
             <span>📸</span>
             <span>Food Court Manager Portal</span>
             <span className="text-neutral-400 text-xs">→</span>
           </Link>
-          {/* Home indicator pill on simulated desktop frame only */}
-          <div className="hidden sm:block w-28 h-1 bg-black/80 rounded-full mx-auto mt-2"></div>
         </div>
 
         {/* Clean Outlet Detail Modal */}

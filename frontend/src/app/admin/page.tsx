@@ -216,10 +216,10 @@ export default function AdminPage() {
     : uploadedMenus;
 
   return (
-    <div className="bg-[#D4E2DC] h-[100dvh] sm:min-h-screen sm:h-auto text-slate-900 flex flex-col items-center justify-center sm:p-4 overflow-hidden sm:overflow-auto selection:bg-emerald-600 selection:text-white antialiased font-sans">
-      <main className="w-full max-w-[410px] h-full sm:h-auto sm:min-h-[840px] bg-white sm:rounded-[40px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.22)] sm:border sm:border-slate-300/60 flex flex-col relative overflow-hidden">
+    <div className="bg-[#D4E2DC] h-[100dvh] sm:min-h-screen sm:h-auto text-slate-900 flex flex-col items-center justify-center sm:p-4 md:p-6 lg:p-8 overflow-hidden sm:overflow-auto selection:bg-emerald-600 selection:text-white antialiased font-sans">
+      <main className="w-full sm:max-w-2xl md:max-w-4xl lg:max-w-5xl h-full sm:h-auto sm:min-h-[calc(100vh-2rem)] md:min-h-[calc(100vh-3rem)] bg-white sm:rounded-[32px] shadow-[0_25px_60px_-15px_rgba(0,0,0,0.18)] sm:border sm:border-slate-300/60 flex flex-col relative overflow-hidden">
         {/* Warm, Spacious Header Bar */}
-        <div className="bg-gradient-to-b from-[#FDF1DF] via-[#FDF3E3] to-[#FAF8F5] pt-5 pb-4 px-5 border-b border-amber-100/60 space-y-3 shadow-xs select-none flex-shrink-0">
+        <div className="bg-gradient-to-b from-[#FDF1DF] via-[#FDF3E3] to-[#FAF8F5] pt-5 pb-4 px-5 md:px-8 border-b border-amber-100/60 space-y-3 shadow-xs select-none flex-shrink-0">
           {/* Top Row: Back Navigation Button & Logout Button */}
           <div className="flex items-center justify-between">
             <Link
@@ -272,7 +272,7 @@ export default function AdminPage() {
               </p>
             </div>
 
-            <form onSubmit={handleVerify} className="space-y-3.5 pt-2">
+            <form onSubmit={handleVerify} className="space-y-3.5 pt-2 w-full max-w-sm mx-auto">
               <div>
                 <input
                   type="password"
@@ -300,7 +300,7 @@ export default function AdminPage() {
         ) : (
           /* Manager 5-Step Portal */
           <div
-            className="flex-1 overflow-y-auto overscroll-contain no-scrollbar p-5 space-y-6 pb-[max(3rem,env(safe-area-inset-bottom))]"
+            className="flex-1 overflow-y-auto overscroll-contain no-scrollbar p-5 md:p-8 space-y-6 pb-[max(3rem,env(safe-area-inset-bottom))]"
             style={{
               WebkitOverflowScrolling: "touch",
               scrollbarWidth: "none",
@@ -321,8 +321,8 @@ export default function AdminPage() {
                 </span>
               </div>
 
-              <div className="relative -mx-5 px-5">
-                <div className="flex space-x-3 overflow-x-auto pt-2 pb-2.5 px-1 scrollbar-none no-scrollbar snap-x snap-mandatory">
+              <div className="relative -mx-5 px-5 md:mx-0 md:px-0">
+                <div className="flex space-x-3 overflow-x-auto pt-2 pb-2.5 px-1 scrollbar-none no-scrollbar snap-x snap-mandatory md:grid md:grid-cols-4 lg:grid-cols-8 md:gap-3 md:space-x-0 md:overflow-visible md:px-0">
                   {ALL_8_CAMPUS_FOOD_COURTS.map((court) => {
                     const isSelected = selectedCourtId === court.id;
                     return (
@@ -330,7 +330,7 @@ export default function AdminPage() {
                         key={court.id}
                         type="button"
                         onClick={() => setSelectedCourtId(court.id)}
-                        className="snap-start flex-shrink-0 flex flex-col items-center group focus:outline-none w-[68px] sm:w-[72px] p-1 select-none transition-transform active:scale-95"
+                        className="snap-start flex-shrink-0 flex flex-col items-center group focus:outline-none w-[68px] sm:w-[72px] md:w-full p-1 select-none transition-transform active:scale-95 cursor-pointer"
                       >
                         <div
                           className={`w-full aspect-square rounded-[20px] flex items-center justify-center transition-all duration-200 border ${
@@ -634,8 +634,8 @@ export default function AdminPage() {
                     </span>
                   </div>
 
-                  {/* Clean 2-Column Photo Cards matching Step 4 */}
-                  <div className="grid grid-cols-2 gap-2.5">
+                  {/* Responsive Photo Cards Grid */}
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 md:gap-4">
                     {filteredUploaded.map((photo) => (
                       <div
                         key={photo.id}

@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <header className="bg-gradient-to-b from-[#FDF1DF] via-[#FDF3E3] to-[#FAF8F5] pt-5 pb-5 px-5 rounded-b-[32px] border-b border-amber-100/50 shadow-xs space-y-4 select-none flex-shrink-0">
+    <header className="bg-gradient-to-b from-[#FDF1DF] via-[#FDF3E3] to-[#FAF8F5] pt-5 pb-5 px-5 md:px-8 md:py-6 rounded-b-[32px] border-b border-amber-100/50 shadow-xs space-y-4 select-none flex-shrink-0">
       {/* Top Bar: Interactive Rotating Campus Location Tag & 24h Activity + Date */}
       <div className="flex items-center justify-between">
         {/* Animated Rotating Mysore Campus Pill Button */}
@@ -172,45 +172,47 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Main Hero Headline & Subtitle */}
-      <div className="space-y-1 pt-0.5">
-        <h1 className="text-[28px] sm:text-[30px] font-black text-[#15191E] tracking-tight leading-[1.12]">
-          Infosys Mysore Food Court
-        </h1>
-        <p className="text-xs sm:text-[13px] text-[#69655F] font-medium tracking-normal">
-          {currentWindow === "lunch"
-            ? "Today's campus food court menus"
-            : "Tonight's campus food court menus"}
-        </p>
-      </div>
+      {/* Main Hero Headline & Segmented Control */}
+      <div className="space-y-4 md:space-y-0 md:flex md:items-end md:justify-between md:gap-8">
+        <div className="space-y-1 pt-0.5">
+          <h1 className="text-[28px] sm:text-[30px] md:text-[34px] font-black text-[#15191E] tracking-tight leading-[1.12]">
+            Infosys Mysore Food Court
+          </h1>
+          <p className="text-xs sm:text-[13px] md:text-sm text-[#69655F] font-medium tracking-normal">
+            {currentWindow === "lunch"
+              ? "Today's campus food court menus"
+              : "Tonight's campus food court menus"}
+          </p>
+        </div>
 
-      {/* Lunch / Dinner Segmented Control */}
-      <div className="bg-black/[0.05] p-1 rounded-2xl border border-black/[0.06] flex items-center shadow-inner">
-        <button
-          type="button"
-          onClick={() => onWindowChange("lunch")}
-          className={`flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl text-xs font-black transition-all duration-200 ${
-            currentWindow === "lunch"
-              ? "bg-white text-neutral-900 shadow-[0_2px_8px_rgba(0,0,0,0.08)] scale-[1.01]"
-              : "text-neutral-500 hover:text-neutral-800"
-          }`}
-        >
-          <span className="text-sm">☀️</span>
-          <span>Lunch Menu</span>
-        </button>
+        {/* Lunch / Dinner Segmented Control */}
+        <div className="bg-black/[0.05] p-1 rounded-2xl border border-black/[0.06] flex items-center shadow-inner md:w-80 md:flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => onWindowChange("lunch")}
+            className={`flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer ${
+              currentWindow === "lunch"
+                ? "bg-white text-neutral-900 shadow-[0_2px_8px_rgba(0,0,0,0.08)] scale-[1.01]"
+                : "text-neutral-500 hover:text-neutral-800"
+            }`}
+          >
+            <span className="text-sm">☀️</span>
+            <span>Lunch Menu</span>
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onWindowChange("dinner")}
-          className={`flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl text-xs font-black transition-all duration-200 ${
-            currentWindow === "dinner"
-              ? "bg-neutral-900 text-white shadow-[0_2px_8px_rgba(0,0,0,0.14)] scale-[1.01]"
-              : "text-neutral-500 hover:text-neutral-800"
-          }`}
-        >
-          <span className="text-sm">🌙</span>
-          <span>Dinner Menu</span>
-        </button>
+          <button
+            type="button"
+            onClick={() => onWindowChange("dinner")}
+            className={`flex-1 flex items-center justify-center space-x-2 py-2.5 rounded-xl text-xs font-black transition-all duration-200 cursor-pointer ${
+              currentWindow === "dinner"
+                ? "bg-neutral-900 text-white shadow-[0_2px_8px_rgba(0,0,0,0.14)] scale-[1.01]"
+                : "text-neutral-500 hover:text-neutral-800"
+            }`}
+          >
+            <span className="text-sm">🌙</span>
+            <span>Dinner Menu</span>
+          </button>
+        </div>
       </div>
     </header>
   );
